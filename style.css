@@ -1,0 +1,643 @@
+/* /* ============================================================
+       ZMIENNE CSS – paleta kolorów i ustawienia globalne
+    ============================================================ */
+    :root {
+      --html-color: #FF6B35;   /* pomarańczowy dla HTML */
+      --css-color:  #4CC9F0;   /* błękitny dla CSS */
+      --js-color:   #F7C948;   /* złoty dla JavaScript */
+      --bg-dark:    #0D0D14;   /* bardzo ciemne tło */
+      --bg-card:    #16161F;   /* tło kart */
+      --text-light: #F0EFF4;   /* jasny tekst */
+      --text-muted: #8A8A9A;   /* szary tekst */
+      --accent:     #FF2D78;   /* różowy akcent */
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+      --radius: 20px;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ============================================================
+       RESET I PODSTAWOWE STYLE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth; /* płynne przewijanie */
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: none; /* ukrywamy domyślny kursor – zrobimy własny */
+    }
+
+    /* ============================================================
+       WŁASNY KURSOR – porusza się za myszą
+    ============================================================ */
+    #cursor {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, background 0.3s;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      border: 2px solid rgba(255, 45, 120, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ============================================================
+       ANIMOWANE TŁO – canvas z poruszającymi się kulami
+    ============================================================ */
+    #bg-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       KONTENER GŁÓWNY
+    ============================================================ */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ============================================================
+       HERO – sekcja powitalna
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Etykieta nad tytułem */
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 45, 120, 0.15);
+      border: 1px solid rgba(255, 45, 120, 0.4);
+      color: var(--accent);
+      padding: 0.5rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+
+    /* Duży nagłówek strony */
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.9s ease forwards 0.5s;
+    }
+
+    /* Podtytuł */
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.7;
+      margin: 0 auto 3rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.9s ease forwards 0.7s;
+    }
+
+    /* Animowany przycisk scroll */
+    .scroll-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.2);
+      color: var(--text-light);
+      padding: 1rem 2rem;
+      border-radius: 100px;
+      font-size: 1rem;
+      cursor: none;
+      text-decoration: none;
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.9s ease forwards 0.9s;
+      font-family: var(--font-body);
+    }
+
+    .scroll-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 40px rgba(255, 45, 120, 0.4);
+    }
+
+    .scroll-btn .arrow {
+      display: inline-block;
+      animation: bounce 1.5s ease infinite;
+    }
+
+    /* Trzy kolorowe słowa pod hero */
+    .hero-tags {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 1.1s;
+    }
+
+    .hero-tag {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+    }
+
+    .hero-tag.h { color: var(--html-color); background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.3); }
+    .hero-tag.c { color: var(--css-color);  background: rgba(76,201,240,0.1); border: 1px solid rgba(76,201,240,0.3); }
+    .hero-tag.j { color: var(--js-color);   background: rgba(247,201,72,0.1); border: 1px solid rgba(247,201,72,0.3); }
+
+    /* ============================================================
+       SEKCJA LANGUAGES – trzy technologie
+    ============================================================ */
+    #languages {
+      padding: 6rem 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+    }
+
+    /* Siatka z kartami języków */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Pojedyncza karta języka */
+    .lang-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.7s ease, transform 0.7s ease,
+                  box-shadow var(--transition), border-color var(--transition);
+    }
+
+    /* Klasa dodawana przez IntersectionObserver */
+    .lang-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Opóźnienia dla kart – efekt kaskady */
+    .lang-card:nth-child(1) { transition-delay: 0s; }
+    .lang-card:nth-child(2) { transition-delay: 0.15s; }
+    .lang-card:nth-child(3) { transition-delay: 0.3s; }
+
+    /* Efekt hover – karta unosi się */
+    .lang-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .lang-card.html:hover { border-color: var(--html-color); box-shadow: 0 30px 80px rgba(255, 107, 53, 0.25); }
+    .lang-card.css:hover  { border-color: var(--css-color);  box-shadow: 0 30px 80px rgba(76, 201, 240, 0.25); }
+    .lang-card.js:hover   { border-color: var(--js-color);   box-shadow: 0 30px 80px rgba(247, 201, 72, 0.25); }
+
+    /* Dekoracyjna poświata w tle karty */
+    .lang-card::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      opacity: 0.07;
+      transition: opacity 0.5s;
+    }
+
+    .lang-card:hover::before { opacity: 0.15; }
+    .lang-card.html::before { background: var(--html-color); }
+    .lang-card.css::before  { background: var(--css-color); }
+    .lang-card.js::before   { background: var(--js-color); }
+
+    /* Ikona / nazwa języka */
+    .lang-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      transition: transform 0.4s;
+    }
+
+    .lang-card:hover .lang-icon {
+      transform: rotate(-5deg) scale(1.1);
+    }
+
+    .lang-card.html .lang-icon { background: rgba(255, 107, 53, 0.15); color: var(--html-color); }
+    .lang-card.css  .lang-icon { background: rgba(76, 201, 240, 0.15); color: var(--css-color); }
+    .lang-card.js   .lang-icon { background: rgba(247, 201, 72, 0.15);  color: var(--js-color); }
+
+    /* Tytuł karty */
+    .lang-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .lang-card.html h2 { color: var(--html-color); }
+    .lang-card.css  h2 { color: var(--css-color); }
+    .lang-card.js   h2 { color: var(--js-color); }
+
+    /* Podtytuł karty */
+    .lang-tagline {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Separator */
+    .lang-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+      margin: 1.5rem 0;
+    }
+
+    /* Opis języka */
+    .lang-desc {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Analogia – wizualna ilustracja */
+    .lang-analogy {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .lang-card.html .lang-analogy { background: rgba(255,107,53,0.08); border: 1px solid rgba(255,107,53,0.15); }
+    .lang-card.css  .lang-analogy { background: rgba(76,201,240,0.08); border: 1px solid rgba(76,201,240,0.15); }
+    .lang-card.js   .lang-analogy { background: rgba(247,201,72,0.08); border: 1px solid rgba(247,201,72,0.15); }
+
+    .analogy-emoji {
+      font-size: 2rem;
+    }
+
+    /* Lista zastosowań */
+    .lang-uses {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .lang-uses li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.4rem 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .lang-uses li::before {
+      content: '→';
+      font-size: 0.8rem;
+    }
+
+    .lang-card.html .lang-uses li::before { color: var(--html-color); }
+    .lang-card.css  .lang-uses li::before { color: var(--css-color); }
+    .lang-card.js   .lang-uses li::before { color: var(--js-color); }
+
+    /* Blok z przykładem kodu – pojawia się przy hover */
+    .code-preview {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 1.2rem;
+      font-size: 0.82rem;
+      font-family: 'Courier New', monospace;
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.5s ease, opacity 0.4s ease;
+    }
+
+    /* Przy hoverze karta pokazuje przykład kodu */
+    .lang-card:hover .code-preview {
+      max-height: 200px;
+      opacity: 1;
+    }
+
+    /* Kolorowanie składni kodu */
+    .code-preview .tag    { color: var(--html-color); }
+    .code-preview .prop   { color: var(--css-color); }
+    .code-preview .value  { color: var(--js-color); }
+    .code-preview .str    { color: #a8ff78; }
+    .code-preview .kw     { color: #f093fb; }
+    .code-preview .comment{ color: var(--text-muted); font-style: italic; }
+
+    /* Etykieta "PRZYKŁAD" nad kodem */
+    .code-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      font-family: var(--font-body);
+    }
+
+    /* Wskazówka hover */
+    .hover-hint {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+      opacity: 0.7;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       SEKCJA INTERAKTYWNA – JavaScript w akcji
+    ============================================================ */
+    #interactive {
+      padding: 6rem 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Karta interaktywnego dema */
+    .demo-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 3rem;
+      max-width: 800px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .demo-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .demo-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: var(--js-color);
+    }
+
+    .demo-desc {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    /* Pole na imię użytkownika */
+    .demo-input-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .demo-input {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      color: var(--text-light);
+      font-size: 1rem;
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .demo-input:focus {
+      border-color: var(--js-color);
+      box-shadow: 0 0 0 3px rgba(247, 201, 72, 0.1);
+    }
+
+    /* Przycisk w demie */
+    .demo-btn {
+      background: var(--js-color);
+      color: #000;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: var(--font-display);
+      cursor: none;
+      transition: transform 0.2s, box-shadow 0.3s;
+      white-space: nowrap;
+    }
+
+    .demo-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(247, 201, 72, 0.4);
+    }
+
+    .demo-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Wynik – pozdrowienie */
+    #greeting-output {
+      min-height: 60px;
+      padding: 1rem 1.5rem;
+      background: rgba(247, 201, 72, 0.06);
+      border: 1px solid rgba(247, 201, 72, 0.15);
+      border-radius: 12px;
+      font-size: 1.3rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--js-color);
+      display: flex;
+      align-items: center;
+      transition: all 0.4s;
+    }
+
+    /* Licznik kliknięć */
+    .demo-counter {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .counter-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .counter-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 3rem;
+      display: inline-block;
+    }
+
+    .counter-num.bump {
+      animation: bump 0.3s ease;
+    }
+
+    /* Kolorowe kulki do klikania */
+    .demo-balls {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .demo-ball {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: none;
+    }
+
+    .demo-ball:hover {
+      transform: scale(1.3) rotate(10deg);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    /* ============================================================
+       STOPKA
+    ============================================================ */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    footer span { color: var(--accent); }
+
+    /* ============================================================
+       ANIMACJE KEYFRAMES
+    ============================================================ */
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+
+    @keyframes bump {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.4); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(0.7); }
+      70%  { transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ============================================================
+       RESPONSYWNOŚĆ
+    ============================================================ */
+    @media (max-width: 600px) {
+      .lang-grid { grid-template-columns: 1fr; }
+      .demo-input-group { flex-direction: column; }
+      .demo-btn { width: 100%; }
+      .hero-tags { gap: 0.75rem; }
+    } 

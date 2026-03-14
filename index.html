@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poznaj podstawy tworzenia stron internetowych 🌐</title>
+
+  <!-- Importujemy czcionki Google Fonts – dwie unikalne czcionki -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- WŁASNY KURSOR -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ANIMOWANE TŁO (canvas z kulami) -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- =============================================
+       SEKCJA HERO – powitanie
+  ============================================= -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-badge">🎓 Drzwi Otwarte Toruńskiego Technikum Inoformatycznego</div>
+
+      <h1 class="hero-title">
+        Poznaj podstawy<br>
+        tworzenia stron
+      </h1>
+
+      <p class="hero-sub">
+        Dowiedz się, jak działają trzy magiczne języki, dzięki którym
+        każda strona internetowa żyje i oddycha.
+        Żadna wiedza programistyczna nie jest wymagana! 😊
+      </p>
+
+      <a href="#languages" class="scroll-btn">
+        Zaczynamy <span class="arrow">↓</span>
+      </a>
+
+      <!-- Trzy tagi – HTML, CSS, JS -->
+      <div class="hero-tags">
+        <span class="hero-tag h">HTML</span>
+        <span class="hero-tag c">CSS</span>
+        <span class="hero-tag j">JavaScript</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SEKCJA Z TRZEMA JĘZYKAMI
+  ============================================= -->
+  <section id="languages">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-label">Trzy filary internetu</p>
+        <h2 class="section-title">Jak zbudowana jest strona?</h2>
+      </div>
+
+      <div class="lang-grid">
+
+        <!-- ===== KARTA: HTML ===== -->
+        <div class="lang-card html">
+          <div class="lang-icon">HTML</div>
+          <h2>HTML</h2>
+          <p class="lang-tagline">Szkielet strony</p>
+          <div class="lang-divider"></div>
+
+          <!-- Analogia do budowy domu -->
+          <div class="lang-analogy">
+            <span class="analogy-emoji">🏗️</span>
+            <span><strong>Wyobraź sobie dom.</strong> HTML to mury, podłogi i dach – bez niego nie byłoby nic!</span>
+          </div>
+
+          <p class="lang-desc">
+            HTML mówi przeglądarce <strong>co</strong> ma być na stronie –
+            tytuły, paragrafy, zdjęcia, linki. To absolutna podstawa
+            każdej strony w Internecie.
+          </p>
+
+          <ul class="lang-uses">
+            <li>Dodaje tytuły i akapity tekstu</li>
+            <li>Wstawia zdjęcia i filmy</li>
+            <li>Tworzy linki i przyciski</li>
+            <li>Buduje formularze i tabele</li>
+          </ul>
+
+          <!-- Przykład kodu – pojawia się przy hover -->
+          <div class="code-preview">
+            <p class="code-label">👆 Przykład kodu HTML</p>
+            <span class="tag">&lt;h1&gt;</span>Witaj, świecie!<span class="tag">&lt;/h1&gt;</span><br>
+            <span class="tag">&lt;p&gt;</span>To jest akapit tekstu.<span class="tag">&lt;/p&gt;</span><br>
+            <span class="tag">&lt;img</span> <span class="prop">src=</span><span class="str">"kot.jpg"</span><span class="tag">&gt;</span><br>
+            <span class="comment">&lt;!-- wyświetla tytuł i obrazek --&gt;</span>
+          </div>
+        </div>
+
+        <!-- ===== KARTA: CSS ===== -->
+        <div class="lang-card css">
+          <div class="lang-icon">CSS</div>
+          <h2>CSS</h2>
+          <p class="lang-tagline">Wygląd i styl</p>
+          <div class="lang-divider"></div>
+
+          <div class="lang-analogy">
+            <span class="analogy-emoji">🎨</span>
+            <span><strong>Wróćmy do domu.</strong> CSS to malowanie ścian, dekoracje, meble – sprawia, że jest piękny!</span>
+          </div>
+
+          <p class="lang-desc">
+            CSS mówi przeglądarce <strong>jak</strong> ma wyglądać strona.
+            Kolory, czcionki, rozmiary, odstępy, animacje –
+            to wszystko CSS!
+          </p>
+
+          <ul class="lang-uses">
+            <li>Zmienia kolory i tła</li>
+            <li>Ustawia rozmiar i położenie</li>
+            <li>Dodaje animacje i efekty</li>
+            <li>Sprawia, że strona wygląda pięknie</li>
+          </ul>
+
+          <div class="code-preview">
+            <p class="code-label">👆 Przykład kodu CSS</p>
+            <span class="tag">h1</span> {<br>
+            &nbsp;&nbsp;<span class="prop">color:</span> <span class="value">hotpink</span>;<br>
+            &nbsp;&nbsp;<span class="prop">font-size:</span> <span class="value">32px</span>;<br>
+            &nbsp;&nbsp;<span class="prop">text-align:</span> <span class="value">center</span>;<br>
+            }<br>
+            <span class="comment">/* różowy, wyśrodkowany tytuł */</span>
+          </div>
+        </div>
+
+        <!-- ===== KARTA: JAVASCRIPT ===== -->
+        <div class="lang-card js">
+          <div class="lang-icon">JS</div>
+          <h2>JavaScript</h2>
+          <p class="lang-tagline">Logika i interakcja</p>
+          <div class="lang-divider"></div>
+
+          <div class="lang-analogy">
+            <span class="analogy-emoji">⚡</span>
+            <span><strong>Znowu dom.</strong> JS to elektryczność i urządzenia – włącza światło gdy klikniesz przełącznik!</span>
+          </div>
+
+          <p class="lang-desc">
+            JavaScript mówi stronie <strong>co ma robić</strong>, gdy
+            coś klikniesz lub wpiszesz. Sprawia, że strona
+            reaguje na Twoje działania!
+          </p>
+
+          <ul class="lang-uses">
+            <li>Reaguje na kliknięcia myszą</li>
+            <li>Pokazuje i ukrywa elementy</li>
+            <li>Sprawdza poprawność formularzy</li>
+            <li>Komunikuje się z Internetem</li>
+          </ul>
+
+          <div class="code-preview">
+            <p class="code-label">👆 Przykład kodu JavaScript</p>
+            <span class="kw">function</span> <span class="tag">powitaj</span>(imie) {<br>
+            &nbsp;&nbsp;<span class="kw">let</span> tekst = <span class="str">"Cześć, "</span> + imie;<br>
+            &nbsp;&nbsp;<span class="tag">alert</span>(tekst);<br>
+            }<br>
+            <span class="comment">// pokazuje okienko z pozdrowieniem</span>
+          </div>
+        </div>
+
+      </div><!-- /.lang-grid -->
+
+      <!-- Wskazówka dla użytkownika -->
+      <p class="hover-hint">✨ Najedź kursorem na kartę, aby zobaczyć przykładowy kod!</p>
+
+    </div><!-- /.container -->
+  </section>
+
+  <!-- =============================================
+       SEKCJA INTERAKTYWNA – JavaScript w akcji
+  ============================================= -->
+  <section id="interactive">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-label">Wypróbuj sam!</p>
+        <h2 class="section-title">JavaScript w akcji</h2>
+      </div>
+
+      <div class="demo-card">
+        <h3 class="demo-title">⚡ Interaktywne demo</h3>
+        <p class="demo-desc">
+          Wpisz swoje imię i kliknij przycisk – zobaczysz, jak JavaScript
+          odczytuje Twój tekst i wyświetla spersonalizowane pozdrowienie.
+          To prawdziwy kod, który działa teraz, na Twoich oczach!
+        </p>
+
+        <!-- Pole tekstowe + przycisk -->
+        <div class="demo-input-group">
+          <input
+            type="text"
+            id="name-input"
+            class="demo-input"
+            placeholder="Wpisz swoje imię..."
+            maxlength="30"
+          />
+          <button class="demo-btn" onclick="generateGreeting()">
+            Powiedz cześć! 👋
+          </button>
+        </div>
+
+        <!-- Tu pojawi się pozdrowienie -->
+        <div id="greeting-output">Tutaj pojawi się Twoje pozdrowienie...</div>
+
+        <!-- Licznik kliknięć -->
+        <div class="demo-counter">
+          <span class="counter-label">Łączna liczba kliknięć:</span>
+          <span class="counter-num" id="click-counter">0</span>
+          <span class="counter-label">— JavaScript to zlicza! 🧮</span>
+        </div>
+
+        <!-- Kolorowe kule do klikania -->
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 2rem; margin-bottom: 1rem;">
+          Kliknij kulkę, żeby zmienić jej kolor (to też JavaScript!):
+        </p>
+        <div class="demo-balls" id="balls-container">
+          <!-- kule wygeneruje JavaScript -->
+        </div>
+
+      </div><!-- /.demo-card -->
+    </div><!-- /.container -->
+  </section>
+
+  <!-- =============================================
+       STOPKA
+  ============================================= -->
+  <footer>
+    <p>Strona wykonana z <span>❤️</span> na Drzwi Otwarte &nbsp;•&nbsp; HTML + CSS + JavaScript</p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.5;">Najedź kursorem na karty, żeby zobaczyć przykłady kodu!</p>
+  </footer>
+</body>
+</html>
